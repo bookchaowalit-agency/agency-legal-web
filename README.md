@@ -4,8 +4,8 @@ Static showcase site for the Legal vertical of Solo Empire. It shows positioning
 only: one home page and one service page, built from data in `lib/`.
 
 - Visual world: Chambers folio and redline
-- Vercel project: `solo-agency-legal` (live: https://solo-agency-legal.vercel.app, deployed by Vercel CLI; it can lag
-  `main`, see `PRODUCT.md`)
+- Vercel project: `solo-agency-legal` (live: https://solo-agency-legal.vercel.app, Git-linked, a push to `main` starts a deploy;
+  see `PRODUCT.md`)
 - Routes: `/`, `/services/`, `/services/legal-capability-map/`
 - Commercial status: `locked` / P3 (future capability)
 - No database, authentication, API, payment, lead form or customer data.
