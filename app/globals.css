@@ -1,21 +1,22 @@
+/* Visual world values live in app-theme.css under the design-floor token names. */
 :root {
-  --bg: #f2e9dc;
-  --ink: #3b1d29;
-  --muted: #6d5660;
-  --line: #cbb6ad;
-  --panel: #e5d5ca;
-  --accent: #a73348;
+  --bg: var(--color-bg);
+  --ink: var(--color-fg);
+  --muted: var(--color-fg-muted);
+  --line: var(--color-border);
+  --panel: var(--color-surface);
+  --accent: var(--color-accent);
   --inverse: #3b1d29;
   --inverse-ink: #f7efe4;
-  --sans: var(--font-sans-thai), Arial, sans-serif;
-  --serif: var(--font-serif-thai), Georgia, 'Times New Roman', serif;
-  --mono: 'SFMono-Regular', Consolas, 'Liberation Mono', monospace;
+  --sans: var(--font-sans);
+  --serif: var(--font-serif);
+  --mono: var(--font-mono);
   --display: var(--serif);
 }
 
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
-body { margin: 0; color: var(--ink); background: var(--bg); font-family: var(--sans); }
+body { margin: 0; color: var(--ink); background: var(--bg); font-family: var(--sans); line-height: var(--leading-thai); }
 ::selection { color: var(--inverse-ink); background: var(--accent); }
 a { color: inherit; }
 .skip-link { position: fixed; z-index: 10; top: 8px; left: 8px; padding: 9px 12px; color: var(--inverse-ink); background: var(--inverse); transform: translateY(-160%); }
@@ -102,7 +103,7 @@ a { color: inherit; }
 .dealroom-bars { display: flex; align-items: end; gap: 12px; height: 126px; padding: 25px 12px 0; border-bottom: 1px solid var(--line); }.dealroom-bars i { display: block; flex: 1; min-width: 16px; background: var(--accent); }.dealroom-bars i:nth-child(1) { height: 35%; }.dealroom-bars i:nth-child(2) { height: 61%; }.dealroom-bars i:nth-child(3) { height: 48%; }.dealroom-bars i:nth-child(4) { height: 84%; }.dealroom-bars i:nth-child(5) { height: 70%; }.artifact-dealroom small { margin-top: 16px; }
 .artifact-fieldmanual { padding: 22px; border: 1px solid var(--ink); background: var(--bg); }.fieldmanual-stamp { display: inline-block; padding: 8px 12px; color: var(--accent); border: 1px solid var(--accent); font-family: var(--mono); font-size: 12px; font-weight: 700; line-height: 1.1; letter-spacing: .1em; transform: rotate(-4deg); }.fieldmanual-route { display: flex; gap: 0; align-items: center; margin-top: 60px; }.fieldmanual-route i { position: relative; display: block; width: 25%; height: 9px; border-top: 1px solid var(--ink); }.fieldmanual-route i::after { position: absolute; top: -5px; right: -3px; width: 8px; height: 8px; border: 1px solid var(--accent); background: var(--bg); content: ''; }.artifact-fieldmanual strong { margin-top: 31px; font-family: var(--mono); font-size: 12px; letter-spacing: .05em; }.artifact-fieldmanual small { margin-top: 11px; }
 .artifact-labnote { border: 1px solid var(--accent); background: var(--bg); }.lab-orbit { position: absolute; top: 50%; left: 50%; display: block; border: 1px solid var(--line); border-radius: 50%; transform: translate(-50%, -50%); }.orbit-one { width: 235px; height: 120px; transform: translate(-50%, -50%) rotate(28deg); }.orbit-two { width: 235px; height: 120px; transform: translate(-50%, -50%) rotate(-28deg); }.lab-node { position: absolute; width: 13px; height: 13px; background: var(--accent); border-radius: 50%; }.lab-node-a { top: 23%; left: 25%; }.lab-node-b { right: 20%; bottom: 26%; }.lab-node-c { top: 46%; left: 48%; background: var(--ink); }.artifact-labnote strong { position: absolute; bottom: 40px; left: 20px; font-family: var(--mono); font-size: 11px; }.artifact-labnote small { position: absolute; bottom: 20px; left: 20px; }
-.artifact-chambers { display: grid; place-items: center; border: 1px solid var(--accent); background: var(--bg); text-align: center; }.chambers-seal { display: grid; place-items: center; width: 88px; height: 88px; border: 1px solid var(--accent); border-radius: 50%; color: var(--accent); font-family: var(--display); font-size: 54px; }.chambers-rule { width: 60%; height: 1px; margin-top: 27px; background: var(--accent); }.artifact-chambers strong { margin-top: 24px; font-family: var(--display); font-size: 21px; letter-spacing: -.04em; }.artifact-chambers small { margin-top: 12px; }
+.artifact-chambers { display: grid; place-items: center; border: 1px solid var(--accent); background: var(--bg); text-align: center; }.chambers-seal { display: grid; place-items: center; width: 88px; height: 88px; border: 1px solid var(--accent); border-radius: 50%; color: var(--accent); font-family: var(--display); font-size: 54px; }.chambers-rule { width: 60%; height: 1px; margin-top: 27px; background: var(--accent); }.artifact-chambers strong { margin-top: 24px; font-family: var(--display); font-size: 21px; letter-spacing: normal; }.artifact-chambers small { margin-top: 12px; }
 .artifact-capitalledger { padding: 21px; border: 1px solid var(--accent); background: var(--bg); }.ledger-head { display: flex; justify-content: space-between; gap: 10px; padding-bottom: 15px; border-bottom: 2px solid var(--accent); }.ledger-head strong { font-family: var(--display); font-size: 16px; }.ledger-head span { color: var(--muted); font-family: var(--mono); font-size: 9px; }.ledger-row { display: grid; grid-template-columns: 30px 1fr 60px; gap: 12px; align-items: center; min-height: 49px; border-bottom: 1px solid var(--line); }.ledger-row span, .ledger-row i { color: var(--muted); font-family: var(--mono); font-size: 9px; font-style: normal; }.ledger-row strong { font-size: 13px; font-weight: 600; }.ledger-row i { height: 3px; background: var(--accent); }.artifact-capitalledger small { margin-top: 17px; }
 .artifact-clinical { display: flex; flex-direction: column; justify-content: center; padding: 20px; border: 1px solid var(--accent); background: var(--bg); }.clinical-pulse { display: flex; align-items: center; height: 115px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }.clinical-pulse i { display: block; width: 20%; height: 1px; background: var(--accent); }.clinical-pulse i:nth-child(2) { height: 54px; border-right: 1px solid var(--accent); transform: skewX(-24deg); }.clinical-pulse i:nth-child(3) { height: 1px; }.clinical-pulse i:nth-child(4) { height: 37px; border-left: 1px solid var(--accent); transform: skewX(24deg); }.artifact-clinical strong { margin-top: 28px; font-family: var(--mono); font-size: 11px; letter-spacing: .05em; }.artifact-clinical small { margin-top: 11px; }
 .artifact-architectural { border: 1px solid var(--ink); background: var(--bg); }.plan-room { position: absolute; display: grid; place-items: center; border: 1px solid var(--accent); color: var(--muted); font-family: var(--mono); font-size: 10px; }.room-one { top: 15%; left: 11%; width: 42%; height: 34%; }.room-two { top: 15%; right: 11%; width: 27%; height: 57%; }.room-three { bottom: 16%; left: 11%; width: 42%; height: 24%; }.plan-door { position: absolute; top: 49%; left: 51%; width: 14%; height: 1px; background: var(--accent); }.artifact-architectural strong { position: absolute; right: 19px; bottom: 22px; font-family: var(--mono); font-size: 10px; }
@@ -197,7 +198,7 @@ a { color: inherit; }
 .pseo-card-dark li { color: var(--inverse-ink); border-color: color-mix(in srgb, var(--inverse-ink) 35%, var(--inverse)); }
 .pseo-card li::before { margin-right: 10px; color: var(--accent); content: '↳'; }
 .pseo-readiness { display: grid; grid-template-columns: minmax(190px, .52fr) minmax(0, 1fr); gap: clamp(28px, 7vw, 118px); align-items: end; padding: 21px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
-.pseo-readiness > p { max-width: 720px; margin: 0; color: var(--muted); font-family: var(--display); font-size: clamp(20px, 2.5vw, 32px); line-height: 1.4; overflow-wrap: anywhere; }
+.pseo-readiness > p { max-width: 720px; margin: 0; color: var(--muted); font-family: var(--display); font-size: clamp(20px, 2.5vw, 32px); line-height: var(--leading-thai); overflow-wrap: anywhere; }
 .pseo-index-hero { padding: clamp(60px, 9vw, 120px) 0 70px; border-bottom: 1px solid var(--line); }
 .pseo-index-hero h1 { max-width: 770px; margin: 17px 0 0; font-family: var(--display); font-size: clamp(48px, 8vw, 110px); font-weight: 600; letter-spacing: -.07em; line-height: .95; }
 .pseo-index-hero > p { max-width: 680px; margin: 27px 0 0; color: var(--muted); font-size: 17px; line-height: 1.75; }
