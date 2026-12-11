@@ -50,19 +50,29 @@ export default function HomePage() {
   // Widened so the same page compiles for every vertical, whatever its status literal.
   const locked = (site.status as AgencyStatus) === 'locked';
   const servicePath = `/services/${pseoService.slug}`;
+  const folio = String(site.number).padStart(2, '0');
+  // Thai sub-clause letters for the scope items: (ก) (ข) (ค) (ง).
+  const subClause = ['ก', 'ข', 'ค', 'ง', 'จ', 'ฉ'];
 
+  // Legal folio: one centred document, the seal at the top, every section a numbered clause (ข้อ 1, ข้อ 2 …)
+  // with its label as a margin note, and readiness as the closing clause above the sign-off.
   return (
-    <div className={`site-shell archetype-${site.design.archetype}`} data-site={site.slug}>
-      <header className="site-header">
+    <div className={`site-shell folio-shell archetype-${site.design.archetype}`} data-site={site.slug}>
+      <header className="site-header folio-header">
         <a className="brand" href="#top">
-          <span className="brand-mark" aria-hidden="true">{String(site.number).padStart(2, '0')}</span>
+          <span className="brand-mark" aria-hidden="true">{folio}</span>
           <span><strong>{site.name}</strong><small>{site.thaiName}</small></span>
         </a>
         <nav aria-label="เมนูหลัก"><a href="#offer">ขอบเขต</a><a href="#readiness">ความพร้อม</a><Link href={servicePath}>บริการ</Link></nav>
       </header>
 
-      <main id="main-content" className="site-main">
-        <section id="top" className="hero">
+      <main id="main-content" className="site-main folio">
+        <section id="top" className="hero folio-title">
+          <p className="folio-running" aria-hidden="true"><span>FOLIO {folio}</span><span>หน้า 1</span></p>
+          <div className="hero-art folio-seal">
+            <Artifact />
+            <p className="artifact-caption" lang="en">{site.design.artifactCaption}</p>
+          </div>
           <div className="hero-copy">
             <h1><LangText text={site.promise} /></h1>
             <p className="hero-thesis"><LangText text={site.design.thesis} /></p>
@@ -74,47 +84,62 @@ export default function HomePage() {
             {locked ? <p className="locked-note">{site.fit}</p> : null}
             <Link className="pseo-home-link" href={servicePath}>ดู service page <span aria-hidden="true">↗</span></Link>
           </div>
-          <div className="hero-art">
-            <Artifact />
-            <p className="artifact-caption" lang="en">{site.design.artifactCaption}</p>
+        </section>
+
+        <section className="folio-parties" aria-label="ขอบเขตของ vertical">
+          <p className="folio-parties-title" aria-hidden="true">คู่กรณีและเรื่อง</p>
+          <dl>
+            <div><dt>สำหรับใคร</dt><dd>{site.buyer}</dd></div>
+            <div><dt>เริ่มจาก</dt><dd>{site.offer}</dd></div>
+            <div><dt>สถานะ</dt><dd>{readiness.label}</dd></div>
+          </dl>
+        </section>
+
+        <section className="folio-clause" aria-labelledby="clause-1">
+          <p className="folio-margin"><span className="folio-num">ข้อ 1</span><span>โจทย์</span></p>
+          <div className="folio-body">
+            <h2 id="clause-1">โจทย์ที่ต้องทำให้เห็นชัด</h2>
+            <p className="folio-lead">{site.problem}</p>
           </div>
         </section>
 
-        <section className="signal-row" aria-label="ขอบเขตของ vertical">
-          <div><span>สำหรับใคร</span><strong>{site.buyer}</strong></div>
-          <div><span>เริ่มจาก</span><strong>{site.offer}</strong></div>
-          <div><span>สถานะ</span><strong>{readiness.label}</strong></div>
-        </section>
-
-        <section className="story-section">
-          <div><h2>โจทย์ที่ต้องทำให้เห็นชัด</h2></div>
-          <p>{site.problem}</p>
-        </section>
-
-        <section id="offer" className="offer-section">
-          <div className="offer-intro"><h2>{site.offer}</h2><p>{site.offerDetail}</p></div>
-          <div className="offer-register">
-            <div className="register-row"><span>ขอบเขตตั้งต้น</span><div className="scope-list">{site.scope.map((item) => <strong key={item}><LangText text={item} /></strong>)}</div></div>
-            <div className="register-row"><span>สิ่งที่ต้อง build</span><p>{site.asset}</p></div>
-            <div className="register-row"><span>fit ตอนนี้</span><p>{site.fit}</p></div>
+        <section id="offer" className="folio-clause" aria-labelledby="clause-2">
+          <p className="folio-margin"><span className="folio-num">ข้อ 2</span><span>ขอบเขต</span></p>
+          <div className="folio-body">
+            <h2 id="clause-2"><LangText text={site.offer} /></h2>
+            <p>{site.offerDetail}</p>
+            <ol className="folio-subclauses">
+              <li>
+                <span className="folio-subnum">2.1</span>
+                <div><h3>ขอบเขตตั้งต้น</h3><ol className="folio-items">{site.scope.map((item, index) => <li key={item}><span aria-hidden="true">({subClause[index]})</span><strong><LangText text={item} /></strong></li>)}</ol></div>
+              </li>
+              <li><span className="folio-subnum">2.2</span><div><h3>สิ่งที่ต้อง build</h3><p><LangText text={site.asset} /></p></div></li>
+              <li><span className="folio-subnum">2.3</span><div><h3>fit ตอนนี้</h3><p>{site.fit}</p></div></li>
+            </ol>
           </div>
         </section>
 
-        <section id="flow" className="flow-section" aria-labelledby="flow-title">
-
-          <h2 id="flow-title">ขั้นตอนทำงาน</h2>
-
-          <FlowDiagram spec={serviceFlow} ariaLabel={`${site.offer}: ${pseoService.workflow.join(' → ')}`} />
-
+        <section id="flow" className="folio-clause flow-section" aria-labelledby="flow-title">
+          <p className="folio-margin"><span className="folio-num">ข้อ 3</span><span>ลำดับงาน</span></p>
+          <div className="folio-body">
+            <h2 id="flow-title">ขั้นตอนทำงาน</h2>
+            <FlowDiagram spec={serviceFlow} ariaLabel={`${site.offer}: ${pseoService.workflow.join(' → ')}`} />
+          </div>
         </section>
 
-
-        <section id="readiness" className="readiness-section">
-          <div><h2>สถานะที่พูดได้ตรง ๆ</h2><p>หน้านี้เป็นตัวอย่างแนวคิดบริการ ยังไม่มีแบบฟอร์มรับงานและไม่เก็บข้อมูลลูกค้า</p></div>
-          <div className="readiness-note"><strong>{readiness.label}</strong><p>{readiness.note}</p>{/* No inquiry call to action until the readiness gate opens intake (AGENTS.md); point to the portfolio instead. */}<a className="readiness-link" href={portfolioHref}>ดูทั้ง 14 กลุ่มงาน <span aria-hidden="true">↗</span></a></div>
+        <section id="readiness" className="folio-clause folio-closing" aria-labelledby="clause-4">
+          <p className="folio-margin"><span className="folio-num">ข้อ 4</span><span>ข้อสุดท้าย</span></p>
+          <div className="folio-body">
+            <h2 id="clause-4">สถานะที่พูดได้ตรง ๆ</h2>
+            <p>หน้านี้เป็นตัวอย่างแนวคิดบริการ ยังไม่มีแบบฟอร์มรับงานและไม่เก็บข้อมูลลูกค้า</p>
+            <div className="readiness-note"><strong>{readiness.label}</strong><p>{readiness.note}</p>{/* No inquiry call to action until the readiness gate opens intake (AGENTS.md); point to the portfolio instead. */}<a className="readiness-link" href={portfolioHref}>ดูทั้ง 14 กลุ่มงาน <span aria-hidden="true">↗</span></a></div>
+          </div>
         </section>
 
-        <footer className="site-footer"><span>SE / {site.name}</span><span>ตัวอย่างบริการ · ไม่มีชื่อหรือผลงานลูกค้า</span><SiteLinks /></footer>
+        <footer className="site-footer folio-footer">
+          <div className="folio-signoff" aria-hidden="true"><i /><span>ท้ายเอกสาร</span></div>
+          <span>SE / {site.name}</span><span>ตัวอย่างบริการ · ไม่มีชื่อหรือผลงานลูกค้า</span><SiteLinks />
+        </footer>
       </main>
     </div>
   );

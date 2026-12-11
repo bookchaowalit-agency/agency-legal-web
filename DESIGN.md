@@ -42,3 +42,14 @@ Vendored `app/design-floor/tokens.css` (header `css-vars` 1.0.0, แก้ไม
 | `--font-mono` | SFMono / Consolas / Liberation Mono / monospace ของระบบ แล้วต่อด้วย Noto Sans Thai | ตัวไทยในป้าย mono ใช้ Noto เมื่อ monospace ของระบบไม่มีตัวไทย ซึ่งเป็นกรณีปกติ |
 
 Dark mode: ไม่มี (visual world นี้มีธีมเดียว) Waivers: ไม่มี
+
+## Page structure
+
+หน้าแรกเป็น legal folio: เอกสารแผ่นเดียวกลางจอบนพื้น parchment มีเส้นขอบคู่แบบแฟ้ม ตราประทับ (artifact) อยู่บนสุด แล้วไล่เป็นข้อ ๆ แบบสัญญา
+
+- หัวกระดาษ: แบรนด์และเมนูอยู่กลาง บรรทัด running head "FOLIO 08 / หน้า 1"
+- ตราประทับ → promise (h1) → thesis → CTA, สถานะ, fit และลิงก์ service page จัดกลาง ปิดด้วยเส้นคู่สีแดง
+- buyer / offer / สถานะ เป็นรายการ "คู่กรณีและเรื่อง" (dl)
+- ทุก section เป็นข้อ (ข้อ 1 โจทย์, ข้อ 2 ขอบเขต, ข้อ 3 ขั้นตอนทำงาน, ข้อ 4 สถานะ) โดยเลขข้อและป้ายอยู่ที่ margin ซ้ายพร้อมเส้น redline; มือถือย้ายป้ายขึ้นไปเหนือข้อ
+- offer: offerDetail แล้วข้อย่อย 2.1 ขอบเขตตั้งต้น (scope เป็น (ก) (ข) (ค) (ง)), 2.2 สิ่งที่ต้อง build, 2.3 fit ตอนนี้
+- readiness เป็นข้อสุดท้าย กล่องเส้น redline แทนการ์ดทึบ; footer เป็นเส้นลงนาม "ท้ายเอกสาร" แล้วตามด้วยบรรทัด disclaimer และลิงก์
