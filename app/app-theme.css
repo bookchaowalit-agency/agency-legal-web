@@ -1,0 +1,22 @@
+/*
+ * Legal visual world (parchment / burgundy / redline), expressed in the design-floor token names.
+ * Loaded after design-floor/tokens.css, which stays an unchanged copy (ADR-0007).
+ */
+
+:root {
+  --color-bg: #f2e9dc;
+  --color-surface: #e5d5ca;
+  --color-fg: #3b1d29;
+  --color-fg-muted: #6d5660;
+  --color-accent: #a73348;
+  --color-accent-fg: #f7efe4;
+  --color-border: #cbb6ad;
+  --color-focus: #3b1d29; /* the focus ring is --ink: ux-floor.css falls back to it */
+
+  /* next/font/local exposes the renamed Noto faces as these variables. */
+  --font-sans: var(--font-sans-thai), Arial, sans-serif;
+  --font-serif: var(--font-serif-thai), Georgia, "Times New Roman", serif;
+  /* The original mono stack for Latin; Thai glyphs the monospace font lacks fall through to the Thai face
+     after it, not to an OS font. */
+  --font-mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace, var(--font-sans-thai);
+}
