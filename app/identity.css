@@ -5,7 +5,8 @@
  * button and the scales over a deed as the hero art.
  */
 
-:root { --wax: #a73348; --wax-dark: #7d2234; }
+/* The seal uses the existing palette only: the accent and the ink. */
+:root { --wax: var(--accent); --wax-dark: var(--ink); }
 
 /* Mark: scalloped wax seal stamped ก with two ribbon tails. */
 .law-mark { flex: none; width: 52px; height: 52px; padding: 0; background: none; border: 0; border-radius: 0; overflow: visible; }
@@ -57,6 +58,3 @@
   .folio-shell .folio-header nav { padding: 0; }
   .folio-shell .folio-header nav a + a::before { margin-right: 8px; }
 }
-
-/* Service pages: the same seal. */
-.pseo-brand-mark.law-mark { width: 48px; height: 48px; }

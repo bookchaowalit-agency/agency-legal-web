@@ -52,7 +52,6 @@ export default function HomePage() {
         </section>
 
         <section className="folio-parties" aria-label="ขอบเขตของ vertical">
-          <p className="folio-parties-title" aria-hidden="true">คู่กรณีและเรื่อง</p>
           <dl>
             <div><dt>สำหรับใคร</dt><dd>{site.buyer}</dd></div>
             <div><dt>เริ่มจาก</dt><dd>{site.offer}</dd></div>
@@ -102,7 +101,7 @@ export default function HomePage() {
         </section>
 
         <footer className="site-footer folio-footer">
-          <div className="folio-signoff" aria-hidden="true"><i /><span>ท้ายเอกสาร</span></div>
+          <div className="folio-signoff" aria-hidden="true"><i /></div>
           <span>SE / {site.name}</span><span>ตัวอย่างบริการ · ไม่มีชื่อหรือผลงานลูกค้า</span><SiteLinks />
         </footer>
       </main>

@@ -271,7 +271,6 @@ a { color: inherit; }
 .folio-shell .folio-title .pseo-home-link { display: inline-flex; margin-top: 10px; }
 
 .folio-parties { padding: 26px 0; border-bottom: 1px solid var(--line); }
-.folio-parties-title { margin: 0 0 12px; color: var(--accent); font-family: var(--serif); font-size: 15px; font-weight: 600; line-height: 1.6; text-align: center; }
 .folio-parties dl { margin: 0; }
 .folio-parties dl div { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 18px; padding: 10px 0; border-top: 1px dotted var(--line); }
 .folio-parties dt { color: var(--muted); font-size: 14px; line-height: 1.6; }
@@ -297,6 +296,10 @@ a { color: inherit; }
 
 .folio-shell .folio-clause.flow-section { display: grid; flex-direction: initial; }
 .folio-shell .flow-section .fd { margin-top: 18px; }
+/* The diagram turns vertical when its own box is under 600px; the clause body is narrower than the viewport,
+   so size the vertical layout by the body's width, not the viewport's, or its steps overlap. */
+.folio-shell .flow-section .folio-body { container-type: inline-size; }
+@container (max-width: 599.98px) { .folio-shell .flow-section .fd-fig { height: 520px; } }
 
 .folio-closing { border-bottom: 3px double var(--accent); }
 .folio-shell .folio-closing .readiness-note { margin-top: 22px; padding: 22px 24px; color: var(--ink); background: transparent; border: 1px solid var(--accent); border-left-width: 6px; }
@@ -308,7 +311,6 @@ a { color: inherit; }
 .folio-shell .folio-footer .site-links { justify-content: center; }
 .folio-signoff { display: grid; justify-items: center; gap: 8px; width: min(100%, 280px); margin-bottom: 14px; }
 .folio-signoff i { display: block; width: 100%; height: 1px; background: var(--ink); }
-.folio-signoff span { color: var(--muted); font-family: var(--serif); font-size: 13px; line-height: 1.6; }
 
 @media (max-width: 650px) {
   .folio-shell .folio { width: 100%; border-right: 0; border-left: 0; }
