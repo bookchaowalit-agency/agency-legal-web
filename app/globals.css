@@ -242,3 +242,81 @@ a { color: inherit; }
   .flow-section { padding: 67px 0; }
   .flow-section h2 { font-size: clamp(37px, 12vw, 62px); }
 }
+
+/*
+ * Page structure: a legal folio (2026-12-11). One centred document on a parchment page, the seal at the top,
+ * each section a numbered clause (ข้อ 1 …) with its label as a margin note in redline, scope as sub-clauses
+ * (ก) (ข) …, readiness as the closing clause and the footer as a sign-off. Selectors are scoped to
+ * .folio-shell so the service pages keep their own layout; they sit above ux-floor.css rules by specificity.
+ */
+.folio-shell { background: color-mix(in srgb, var(--panel) 45%, var(--bg)); }
+.folio-shell .folio-header { flex-direction: column; justify-content: center; gap: 6px; width: min(100%, 860px); padding-top: 26px; padding-bottom: 14px; border-bottom: 0; text-align: center; }
+.folio-shell .folio-header nav { justify-content: center; }
+.folio-shell .folio-header .brand { flex-direction: column; gap: 8px; }
+.folio-shell .folio-header .brand-mark { border-radius: 50%; }
+.folio-shell .folio { position: relative; width: min(calc(100% - 24px), 860px); margin: 0 auto 48px; padding: clamp(28px, 6vw, 72px) clamp(18px, 6vw, 76px) clamp(28px, 5vw, 56px); background: var(--bg); border: 1px solid var(--line); box-shadow: 0 1px 0 var(--line), 0 18px 40px rgba(59, 29, 41, .07); }
+/* Double rule inside the page edge, like a bound folio. */
+.folio-shell .folio::before { position: absolute; inset: 10px; border: 1px solid var(--line); content: ''; pointer-events: none; }
+.folio-running { display: flex; justify-content: space-between; margin: 0 0 clamp(26px, 5vw, 48px); padding-bottom: 10px; color: var(--muted); border-bottom: 1px solid var(--line); font-family: var(--mono); font-size: 12px; line-height: 1.6; }
+.folio-shell .folio-title { display: block; min-height: 0; padding: 0 0 clamp(36px, 6vw, 60px); text-align: center; border-bottom: 3px double var(--accent); }
+.folio-shell .folio-seal { min-height: 0; align-items: center; padding: 0; background: transparent; border: 0; box-shadow: none; }
+.folio-shell .folio-seal::before { display: none; }
+.folio-shell .folio-seal .artifact-chambers { min-height: 0; width: min(100%, 420px); padding: 22px 18px 20px; border: 0; background: transparent; }
+.folio-shell .folio-seal .artifact-caption { max-width: 420px; margin: 4px auto 0; text-align: center; }
+.folio-shell .folio-title .hero-copy { margin-top: clamp(28px, 5vw, 44px); }
+.folio-shell .folio-title h1 { max-width: 680px; margin: 0 auto; }
+.folio-shell .folio-title .hero-thesis { max-width: 600px; margin: 22px auto 0; }
+.folio-shell .folio-title .hero-actions { justify-content: center; }
+.folio-shell .folio-title .locked-note { margin: 16px auto 0; }
+.folio-shell .folio-title .pseo-home-link { display: inline-flex; margin-top: 10px; }
+
+.folio-parties { padding: 26px 0; border-bottom: 1px solid var(--line); }
+.folio-parties dl { margin: 0; }
+.folio-parties dl div { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 18px; padding: 10px 0; border-top: 1px dotted var(--line); }
+.folio-parties dt { color: var(--muted); font-size: 14px; line-height: 1.6; }
+.folio-parties dd { margin: 0; font-family: var(--serif); font-size: 18px; font-weight: 600; line-height: 1.6; overflow-wrap: anywhere; }
+
+.folio-clause { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 18px; padding: clamp(36px, 6vw, 60px) 0; border-bottom: 1px solid var(--line); }
+.folio-clause > * { min-width: 0; }
+.folio-margin { display: flex; flex-direction: column; gap: 4px; margin: 0; padding: 6px 12px 0 0; color: var(--muted); border-right: 2px solid var(--accent); font-size: 13px; line-height: 1.6; text-align: right; }
+.folio-num { color: var(--accent); font-family: var(--serif); font-size: 22px; font-weight: 700; line-height: 1.3; }
+.folio-body h2, .folio-shell .flow-section h2 { max-width: none; margin: 0; font-family: var(--serif); font-size: clamp(26px, 3vw, 36px); font-weight: 600; letter-spacing: normal; line-height: 1.35; overflow-wrap: anywhere; }
+.folio-body > p { max-width: 640px; margin: 16px 0 0; font-size: 16px; line-height: 1.8; overflow-wrap: anywhere; }
+.folio-body > .folio-lead { font-family: var(--serif); font-size: clamp(19px, 2.2vw, 24px); line-height: 1.7; }
+.folio-subclauses { margin: 26px 0 0; padding: 0; list-style: none; }
+.folio-subclauses > li { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 10px; padding: 16px 0; border-top: 1px dotted var(--line); }
+.folio-subclauses > li > div { min-width: 0; }
+.folio-subnum { color: var(--accent); font-family: var(--mono); font-size: 14px; line-height: 1.8; }
+.folio-subclauses h3 { margin: 0; color: var(--muted); font-size: 14px; font-weight: 600; line-height: 1.6; }
+.folio-subclauses p { margin: 6px 0 0; font-size: 16px; line-height: 1.75; overflow-wrap: anywhere; }
+.folio-items { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 24px; margin: 8px 0 0; padding: 0; list-style: none; }
+.folio-items li { display: flex; gap: 10px; align-items: baseline; }
+.folio-items li > span { color: var(--accent); font-family: var(--serif); font-size: 15px; }
+.folio-items strong { font-family: var(--serif); font-size: 19px; font-weight: 600; line-height: 1.6; }
+
+.folio-shell .folio-clause.flow-section { display: grid; flex-direction: initial; }
+.folio-shell .flow-section .fd { margin-top: 18px; }
+/* The diagram turns vertical when its own box is under 600px; the clause body is narrower than the viewport,
+   so size the vertical layout by the body's width, not the viewport's, or its steps overlap. */
+.folio-shell .flow-section .folio-body { container-type: inline-size; }
+@container (max-width: 599.98px) { .folio-shell .flow-section .fd-fig { height: 520px; } }
+
+.folio-closing { border-bottom: 3px double var(--accent); }
+.folio-shell .folio-closing .readiness-note { margin-top: 22px; padding: 22px 24px; color: var(--ink); background: transparent; border: 1px solid var(--accent); border-left-width: 6px; }
+.folio-shell .folio-closing .readiness-note strong { font-size: clamp(22px, 2.6vw, 30px); }
+.folio-shell .folio-closing .readiness-note p { color: var(--muted); }
+.folio-shell .folio-closing .readiness-note a:focus-visible { outline-color: var(--ink); }
+
+.folio-shell .folio-footer { flex-direction: column; align-items: center; gap: 6px; padding-top: 30px; border-top: 0; text-align: center; }
+.folio-shell .folio-footer .site-links { justify-content: center; }
+.folio-signoff { display: grid; justify-items: center; gap: 8px; width: min(100%, 280px); margin-bottom: 14px; }
+.folio-signoff i { display: block; width: 100%; height: 1px; background: var(--ink); }
+
+@media (max-width: 650px) {
+  .folio-shell .folio { width: 100%; border-right: 0; border-left: 0; }
+  .folio-shell .folio::before { inset: 6px; }
+  .folio-clause, .folio-parties dl div { grid-template-columns: 1fr; gap: 8px; }
+  .folio-margin { flex-direction: row; align-items: baseline; gap: 12px; padding: 0 0 6px; border-right: 0; border-bottom: 2px solid var(--accent); text-align: left; }
+  .folio-items { grid-template-columns: 1fr; }
+  .folio-subclauses > li { grid-template-columns: 36px minmax(0, 1fr); }
+}
