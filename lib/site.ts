@@ -3,20 +3,27 @@ export const site = {
   "slug": "legal",
   "name": "Legal",
   "thaiName": "กฎหมาย",
-  "buyer": "Founder, board และผู้บริหารที่มีความเสี่ยงทางกฎหมาย",
-  "promise": "ทำให้สิทธิ หน้าที่ และความเสี่ยงของธุรกรรมหรือระบบมีผู้รับผิดชอบชัดเจน",
-  "problem": "สิทธิ หน้าที่ และความรับผิดของธุรกรรมหรือระบบยังไม่มีเจ้าของที่ชัดเจน",
-  "offer": "Legal capability map (future)",
-  "offerDetail": "วางขอบเขต legal work และ partner handoff สำหรับงานที่ต้องใช้ผู้มีใบอนุญาต",
-  "fit": "หน้า portfolio สำหรับความสามารถในอนาคต ยังไม่ใช่สำนักงานกฎหมายหรือคำแนะนำทางกฎหมาย",
-  "cta": "ดู future capability",
+  "buyer": "ผู้ก่อตั้ง กรรมการ และผู้บริหารที่มีความเสี่ยงทางกฎหมาย",
+  "promise": "รู้ว่าเรื่องกฎหมายไหนใครต้องดูแล และข้อไหนต้องถามทนาย",
+  "problem": "ดีลหรือระบบหนึ่งมีสิทธิ หน้าที่ และความรับผิดหลายข้อ แต่ไม่รู้ว่าใครต้องดูแลข้อไหน",
+  "offer": "แผนผังเรื่องกฎหมายและผู้ดูแล",
+  "offerDetail": "แยกว่าเรื่องไหนทีมคุณเตรียมข้อมูลเองได้ และเรื่องไหนต้องส่งให้ผู้มีใบอนุญาต",
+  "fit": "ยังเป็นแผนในอนาคต เราไม่ใช่สำนักงานกฎหมาย และไม่ให้คำแนะนำทางกฎหมาย",
+  "cta": "ดูว่าวางแผนทำอะไรไว้",
   "scope": [
     "Corporate",
     "Disputes",
     "Regulatory",
     "IP coordination"
   ],
-  "asset": "Licensed practice · institutional trust · legal operating capability",
+  // Thai wording for the pages. `scope` stays ASCII: the social card font has no Thai glyphs.
+  "scopeLabels": [
+    "กฎหมายบริษัท",
+    "ข้อพิพาท",
+    "กฎระเบียบและการกำกับดูแล",
+    "ประสานงานด้าน IP"
+  ],
+  "asset": "ใบอนุญาตวิชาชีพ ความไว้วางใจ และความสามารถด้านงานกฎหมาย",
   "stage": "P3",
   "status": "locked",
   "design": {
@@ -26,8 +33,8 @@ export const site = {
     "motif": "chambers",
     "world": "Chambers folio and redline",
     "material": "parchment / burgundy / redline",
-    "thesis": "วางสิทธิ หน้าที่ และ legal handoff ให้เห็นเจ้าของงานและขอบเขตที่ต้องใช้ผู้มีใบอนุญาต",
-    "artifactCaption": "Capability map only — not a law firm and not legal advice.",
+    "thesis": "ให้ทุกเรื่องมีคนดูแล และเห็นชัดว่าเรื่องไหนต้องใช้ผู้มีใบอนุญาต",
+    "artifactCaption": "เป็นแผนผังขอบเขตงานเท่านั้น ไม่ใช่สำนักงานกฎหมายและไม่ใช่คำแนะนำทางกฎหมาย",
     "colors": {
       "bg": "#f2e9dc",
       "ink": "#3b1d29",

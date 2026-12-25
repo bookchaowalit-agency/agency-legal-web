@@ -320,3 +320,14 @@ a { color: inherit; }
   .folio-items { grid-template-columns: 1fr; }
   .folio-subclauses > li { grid-template-columns: 36px minmax(0, 1fr); }
 }
+
+/* Short lists the home page shows inside its statement rows. */
+.plain-list { margin: 0; padding-left: 1.2em; }
+.plain-list li { line-height: 1.75; overflow-wrap: anywhere; }
+
+/* The clause body beside the margin column is under 600px, which turned the diagram vertical on wide screens:
+   the flow clause puts its margin label above, so the diagram gets the whole page width. */
+@media (min-width: 651px) {
+  .folio-shell .folio-clause.flow-section { grid-template-columns: minmax(0, 1fr); }
+  .folio-shell .flow-section .folio-margin { flex-direction: row; align-items: center; gap: 12px; border-right: 0; }
+}
