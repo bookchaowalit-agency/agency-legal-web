@@ -3,7 +3,7 @@ import { pseoService } from '@/lib/pseo';
 import { FileText, Handshake, ListChecks, Scale } from '@lucide/icons';
 
 // The service workflow as a moving diagram. The captions are the pSEO workflow steps, so both pages stay in sync.
-const names = ['Issues', 'Fact vs law', 'Handoff', 'Record'];
+const names = ['รวมประเด็น', 'แยกข้อเท็จจริง', 'ส่งต่อ', 'บันทึก'];
 // Lucide icons (ISC), one per step
 const icons = [ListChecks, Scale, Handshake, FileText];
 

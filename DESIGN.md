@@ -10,7 +10,7 @@
 
 ## Signature artifact
 
-Capability map only — not a law firm and not legal advice.
+เป็นแผนผังขอบเขตงานเท่านั้น ไม่ใช่สำนักงานกฎหมายและไม่ใช่คำแนะนำทางกฎหมาย
 
 Artifact ใช้ geometry ที่อธิบายภาษาของ vertical นี้และทำหน้าที่เป็น evidence loom: buyer → problem → offer → readiness
 
@@ -51,7 +51,7 @@ Dark mode: ไม่มี (visual world นี้มีธีมเดียว
 - ตราประทับ → promise (h1) → thesis → CTA, สถานะ, fit และลิงก์ service page จัดกลาง ปิดด้วยเส้นคู่สีแดง
 - buyer / offer / สถานะ เป็นรายการ "คู่กรณีและเรื่อง" (dl)
 - ทุก section เป็นข้อ (ข้อ 1 โจทย์, ข้อ 2 ขอบเขต, ข้อ 3 ขั้นตอนทำงาน, ข้อ 4 สถานะ) โดยเลขข้อและป้ายอยู่ที่ margin ซ้ายพร้อมเส้น redline; มือถือย้ายป้ายขึ้นไปเหนือข้อ
-- offer: offerDetail แล้วข้อย่อย 2.1 ขอบเขตตั้งต้น (scope เป็น (ก) (ข) (ค) (ง)), 2.2 สิ่งที่ต้อง build, 2.3 fit ตอนนี้
+- offer: offerDetail แล้วข้อย่อย 2.1 ขอบเขตตั้งต้น (scope เป็น (ก) (ข) (ค) (ง)), 2.2 สิ่งที่จะได้, 2.3 สิ่งที่เรายังไม่อ้าง
 - readiness เป็นข้อสุดท้าย กล่องเส้น redline แทนการ์ดทึบ; footer เป็นเส้นลงนาม "ท้ายเอกสาร" แล้วตามด้วยบรรทัด disclaimer และลิงก์
 
 ## Identity (รอบ 2, 2026-12-11)
