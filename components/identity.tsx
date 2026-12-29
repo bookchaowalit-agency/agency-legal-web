@@ -48,7 +48,6 @@ export function HeroArt() {
       </svg>
       <strong>สิทธิ / หน้าที่ / ผู้รับผิดชอบ</strong>
       <em>RIGHT / DUTY / OWNER</em>
-      <small>CAPABILITY FOLIO / FUTURE</small>
     </div>
   );
 }

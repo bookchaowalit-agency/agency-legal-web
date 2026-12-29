@@ -7,7 +7,7 @@ only: one home page and one service page, built from data in `lib/`.
 - Vercel project: `solo-agency-legal` (live: https://solo-agency-legal.vercel.app, Git-linked, a push to `main` starts a deploy;
   see `PRODUCT.md`)
 - Routes: `/`, `/services/`, `/services/legal-capability-map/`
-- Commercial status: `locked` / P3 (future capability)
+- Commercial status: `locked` / P3 (แผนในอนาคต)
 - No database, authentication, API, payment, lead form or customer data.
 
 ## What it does not do

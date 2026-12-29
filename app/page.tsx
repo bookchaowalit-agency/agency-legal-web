@@ -36,7 +36,7 @@ export default function HomePage() {
           <p className="folio-running" aria-hidden="true"><span>FOLIO {folio}</span><span>หน้า 1</span></p>
           <div className="hero-art folio-seal">
             <HeroArt />
-            <p className="artifact-caption" lang="en">{site.design.artifactCaption}</p>
+            <p className="artifact-caption">{site.design.artifactCaption}</p>
           </div>
           <div className="hero-copy">
             <h1><LangText text={site.promise} /></h1>
@@ -47,14 +47,14 @@ export default function HomePage() {
             </div>
             {/* No portfolio link here: the readiness note below holds the page's one link to it (pSEO plan). */}
             {locked ? <p className="locked-note">{site.fit}</p> : null}
-            <Link className="pseo-home-link" href={servicePath}>ดู service page <span aria-hidden="true">↗</span></Link>
+            <Link className="pseo-home-link" href={servicePath}>ดูรายละเอียดบริการ <span aria-hidden="true">↗</span></Link>
           </div>
         </section>
 
-        <section className="folio-parties" aria-label="ขอบเขตของ vertical">
+        <section className="folio-parties" aria-label="สรุปบริการ">
           <dl>
             <div><dt>สำหรับใคร</dt><dd>{site.buyer}</dd></div>
-            <div><dt>เริ่มจาก</dt><dd>{site.offer}</dd></div>
+            <div><dt>บริการแรก</dt><dd>{site.offer}</dd></div>
             <div><dt>สถานะ</dt><dd>{readiness.label}</dd></div>
           </dl>
         </section>
@@ -62,7 +62,7 @@ export default function HomePage() {
         <section className="folio-clause" aria-labelledby="clause-1">
           <p className="folio-margin"><span className="folio-num">ข้อ 1</span><span>โจทย์</span></p>
           <div className="folio-body">
-            <h2 id="clause-1">โจทย์ที่ต้องทำให้เห็นชัด</h2>
+            <h2 id="clause-1">ปัญหาที่อยากช่วยแก้</h2>
             <p className="folio-lead">{site.problem}</p>
           </div>
         </section>
@@ -75,10 +75,10 @@ export default function HomePage() {
             <ol className="folio-subclauses">
               <li>
                 <span className="folio-subnum">2.1</span>
-                <div><h3>ขอบเขตตั้งต้น</h3><ol className="folio-items">{site.scope.map((item, index) => <li key={item}><span aria-hidden="true">({subClause[index]})</span><strong><LangText text={item} /></strong></li>)}</ol></div>
+                <div><h3>ขอบเขตที่วางแผนไว้</h3><ol className="folio-items">{site.scopeLabels.map((item, index) => <li key={item}><span aria-hidden="true">({subClause[index]})</span><strong><LangText text={item} /></strong></li>)}</ol></div>
               </li>
-              <li><span className="folio-subnum">2.2</span><div><h3>สิ่งที่ต้อง build</h3><p><LangText text={site.asset} /></p></div></li>
-              <li><span className="folio-subnum">2.3</span><div><h3>fit ตอนนี้</h3><p>{site.fit}</p></div></li>
+              <li><span className="folio-subnum">2.2</span><div><h3>สิ่งที่จะได้</h3><ul className="plain-list">{pseoService.deliverables.map((item) => <li key={item}>{item}</li>)}</ul></div></li>
+              <li><span className="folio-subnum">2.3</span><div><h3>สิ่งที่เรายังไม่อ้าง</h3><ul className="plain-list">{pseoService.evidence.map((item) => <li key={item}>{item}</li>)}</ul></div></li>
             </ol>
           </div>
         </section>
@@ -86,7 +86,7 @@ export default function HomePage() {
         <section id="flow" className="folio-clause flow-section" aria-labelledby="flow-title">
           <p className="folio-margin"><span className="folio-num">ข้อ 3</span><span>ลำดับงาน</span></p>
           <div className="folio-body">
-            <h2 id="flow-title">ขั้นตอนทำงาน</h2>
+            <h2 id="flow-title">เริ่มอย่างไร</h2>
             <FlowDiagram spec={serviceFlow} ariaLabel={`${site.offer}: ${pseoService.workflow.join(' → ')}`} />
           </div>
         </section>
@@ -94,7 +94,7 @@ export default function HomePage() {
         <section id="readiness" className="folio-clause folio-closing" aria-labelledby="clause-4">
           <p className="folio-margin"><span className="folio-num">ข้อ 4</span><span>ข้อสุดท้าย</span></p>
           <div className="folio-body">
-            <h2 id="clause-4">สถานะที่พูดได้ตรง ๆ</h2>
+            <h2 id="clause-4">ตอนนี้อยู่ขั้นไหน</h2>
             <p>หน้านี้เป็นตัวอย่างแนวคิดบริการ ยังไม่มีแบบฟอร์มรับงานและไม่เก็บข้อมูลลูกค้า</p>
             <div className="readiness-note"><strong>{readiness.label}</strong><p>{readiness.note}</p>{/* No inquiry call to action until the readiness gate opens intake (AGENTS.md); point to the portfolio instead. */}<a className="readiness-link" href={portfolioHref}>ดูทั้ง 14 กลุ่มงาน <span aria-hidden="true">↗</span></a></div>
           </div>
@@ -102,7 +102,7 @@ export default function HomePage() {
 
         <footer className="site-footer folio-footer">
           <div className="folio-signoff" aria-hidden="true"><i /></div>
-          <span>SE / {site.name}</span><span>ตัวอย่างบริการ · ไม่มีชื่อหรือผลงานลูกค้า</span><SiteLinks />
+          <span>{site.name}</span><span>ตัวอย่างบริการ · ไม่มีชื่อหรือผลงานลูกค้า</span><SiteLinks />
         </footer>
       </main>
     </div>
